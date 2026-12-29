@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFS stud walls bearing on a CLT floor: interactive analysis viewers</title>
+<style>
+ body{font-family:Helvetica,Arial,sans-serif;max-width:860px;margin:40px auto;padding:0 16px;color:#222;line-height:1.45}
+ h1{font-size:1.6em} h2{font-size:1.15em;margin-top:1.8em} a{color:#0b5cad} .meta{color:#666;font-size:.9em}
+ li{margin:.5em 0} code{background:#f2f2f2;padding:1px 4px;border-radius:3px}
+ table{border-collapse:collapse;font-size:.95em} td,th{padding:3px 12px 3px 0;text-align:left} td.n{text-align:right}
+</style></head><body>
+<h1>Cold-formed steel stud walls bearing on a CLT floor: interactive analysis viewers</h1>
+<p>Platform framing: a cold-formed steel (CFS) stud wall stands in a track on top of a cross-laminated timber (CLT) floor panel and another wall hangs below it, so the wall load crosses the panel perpendicular to its plane and every lamination is loaded perpendicular to the grain. The question is how the track spreads each stud's axial load onto the wood: the bearing stress distribution on the CLT and the length of track that actually carries load.</p>
+<p class="meta">RunToSolve · studs and tracks as elastic-plastic shell elements with rounded corners, the CLT as five orthotropic laminations with crushing plasticity perpendicular to the grain (<a href="https://github.com/runtosolve/RunMyFEA.jl">RunMyFEA.jl</a>, <a href="https://github.com/runtosolve/SolidFiniteElement.jl">SolidFiniteElement.jl</a>), frictional contact between the tracks and the panel, screws between the studs and the track flanges, rendered with <a href="https://github.com/runtosolve/ShowMeFEA.jl">ShowMeFEA.jl</a>. The page downloads about 46 MB on first load and then runs in the browser.</p>
+<p>Drag to orbit, scroll to zoom, right-drag to pan; the View buttons give preset views. The slider steps through the wall load levels: no load, L5, L4, L3 and the largest load reached. The contour menu gives the bearing stress on the CLT, crushing strain, von Mises stress in the steel (gray at yield), the track-to-panel contact pressure, principal and shear stresses in the laminations. Untick parts to look inside: each CLT lamination is a part. The chart gives the bearing stress on the CLT along the wall (the contact force per unit length divided by the track width) at the load level shown.</p>
+
+<h2>Three studs at 24 in on center, walls above and below the floor, loaded to the third-floor wall load</h2>
+<ul>
+ <li><a href="three_studs_24in_L3.html">Three CFS studs (6 in × 3 in × 97 mil) at 24 in o.c. in a 68 mil track with 1.25 in flanges on a Nordic X-Lam 175-5s floor</a> (46 MB) — panel 175 mm thick (35L-35T-35L-35T-35L), stress grade E1, fcp = 5.3 MPa (769 psi); studs seated in the track, two screws per flange per stud; wall below the floor mirrored, its stud ends fixed; symmetry planes at the ends of the 72 in strip and guided far edges across the wall (continuity of the panel). The studs are shortened together until each carries the L3 wall load of 11.81 kip (ASD); the run continued to 13.3 kip per stud.</li>
+</ul>
+<h2>What the analysis shows at the L3 load</h2>
+<table>
+<tr><th>Quantity</th><th class="n">Value</th></tr>
+<tr><td>Load per stud</td><td class="n">11.8 kip</td></tr>
+<tr><td>Peak bearing stress on the top lamination (under the upper track)</td><td class="n">890 psi, 1.2 fcp</td></tr>
+<tr><td>Peak bearing stress on the bottom lamination (over the lower track)</td><td class="n">750 psi</td></tr>
+<tr><td>Peak crushing strain in the top lamination</td><td class="n">0.9 %</td></tr>
+<tr><td>Area crushed beyond 2 % strain</td><td class="n">none</td></tr>
+<tr><td>Equivalent uniform bearing area per stud (stud footprint 18 in²)</td><td class="n">8.2 in²</td></tr>
+<tr><td>Length of track above 425 psi, each stud</td><td class="n">about 2 in either side of each stud flange</td></tr>
+</table>
+<p>The track web touches the panel along its two bend-corner lines and lifts off between them, so the load enters the wood along two lines under each stud flange rather than over the stud footprint. The wood yields under those lines and spreads the load through the two outer laminations on each face; the middle lamination stays below 230 psi, and the three studs at 24 in on center do not share load through the track. The track reaches its yield stress at the corners under the studs.</p>
+<p class="meta">Coarse mesh (207k degrees of freedom); peak stresses at the corner lines are mesh sensitive, the contact force per unit length along the wall much less so. Wood: S-P-F laminations, E1 grade properties from the Nordic technical guide, Wood Handbook ratios for the transverse moduli, crushing plateau at fcp with densification; steel F<sub>y</sub> = 50 ksi with light hardening. These are analysis results, not test data.</p>
+</body></html>
